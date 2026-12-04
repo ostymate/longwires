@@ -68,6 +68,7 @@ bool ds3231_get_time(ds3231_t *ds3231)
     buf[REG_HOUR] = BCD_TO_DEC(buf[REG_HOUR] & HOUR_MASK);
     buf[REG_DAY] = BCD_TO_DEC(buf[REG_DAY] & DAY_MASK);
     buf[REG_MONTH] = BCD_TO_DEC(buf[REG_MONTH] & MONTH_MASK);
+    buf[REG_YEAR] = BCD_TO_DEC(buf[REG_YEAR]);
 
     if (buf[REG_SECOND] > 59 || buf[REG_MINUTE] > 59 || buf[REG_HOUR] > 23)
         return false;
@@ -77,7 +78,7 @@ bool ds3231_get_time(ds3231_t *ds3231)
         return false;
     if (buf[REG_MONTH] < 1 || buf[REG_MONTH] > 12)
         return false;
-    if (buf[REG_YEAR] > 100)
+    if (buf[REG_YEAR] > 99)
         return false;
 
     ds3231->second = buf[REG_SECOND];
