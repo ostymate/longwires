@@ -102,7 +102,7 @@ bool ds3231_set_time(ds3231_t *ds3231)
         return false;
     if (ds3231->month < 1 || ds3231->month > 12)
         return false;
-    if ((ds3231->year - YEAR_BASE) > 100)
+    if ((ds3231->year - YEAR_BASE) > 99)
         return false;
 
     uint8_t cmd[] = {REG_SECOND, /* select REG SECOND 0x00 */
